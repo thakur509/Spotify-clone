@@ -1,0 +1,474 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Circular+Std:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>Spotify Clone - Exact Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Circular Std', 'Poppins', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .app {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px;
+            background: #000;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1DB954;
+            margin-bottom: 8px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .nav-item i {
+            width: 24px;
+            font-size: 20px;
+        }
+
+        .library-section {
+            flex: 1;
+        }
+
+        .library-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .create-playlist {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            background: #121212;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            height: 72px;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(16px);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 24px;
+            gap: 16px;
+        }
+
+        .top-btn {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 24px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .top-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 24px;
+            cursor: pointer;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .greeting {
+            font-size: 24px;
+            opacity: 0.7;
+            margin-bottom: 8px;
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #fff;
+        }
+
+        .grid-section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .playlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .playlist-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .playlist-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .playlist-image {
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .playlist-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .playlist-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .playlist-artist {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* ARTIST GRID */
+        .artist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 24px;
+        }
+
+        .artist-card {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .artist-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 12px;
+        }
+
+        .artist-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .artist-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .player-bar {
+            height: 90px;
+            background: #181818;
+            border-top: 1px solid #282828;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 24px;
+        }
+
+        .player-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .now-playing-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+        }
+
+        .track-info h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .track-info p {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .control-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: none;
+            color: #b3b3b3;
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .play-pause {
+            width: 48px;
+            height: 48px;
+            font-size: 20px;
+        }
+
+        .player-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 72px;
+            }
+            .sidebar span {
+                display: none;
+            }
+            .content-area {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fab fa-spotify"></i>
+                <span>Spotify</span>
+            </div>
+            
+            <nav class="nav">
+                <div class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-search"></i>
+                    <span>Search</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-book-open"></i>
+                    <span>Your Library</span>
+                </div>
+            </nav>
+
+            <div class="library-section">
+                <div class="library-header">
+                    <span>Create playlist</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-heart"></i>
+                    <span>Liked Songs</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="top-bar">
+                <button class="top-btn">Premium</button>
+                <button class="top-btn">Download</button>
+                <button class="top-btn">Support</button>
+                <div class="profile-btn">
+                    <div style="width:32px;height:32px;background:#1DB954;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">S</div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="greeting">Good evening</div>
+                <h1 class="page-title">What to listen to</h1>
+
+                <div class="grid-section">
+                    <h2 class="section-title">Create your playlists</h2>
+                    <div class="playlist-grid">
+                        <div class="playlist-card">
+                            <div class="playlist-image">
+                                <div style="width:100%;height:100%;background:linear-gradient(45deg,#FF6B6B,#4ECDC4);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;">🎵</div>
+                            </div>
+                            <div class="playlist-title">Daily Mix 1</div>
+                            <div class="playlist-artist">Your daily mix</div>
+                        </div>
+                        <div class="playlist-card">
+                            <div class="playlist-image">
+                                <div style="width:100%;height:100%;background:linear-gradient(45deg,#FFEAA7,#DDA0DD);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;">🎸</div>
+                            </div>
+                            <div class="playlist-title">Party Hits</div>
+                            <div class="playlist-artist">Party playlist</div>
+                        </div>
+                        <div class="playlist-card">
+                            <div class="playlist-image">
+                                <div style="width:100%;height:100%;background:linear-gradient(45deg,#A8E6CF,#88D8A3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;">🔥</div>
+                            </div>
+                            <div class="playlist-title">Workout Mix</div>
+                            <div class="playlist-artist">Gym beats</div>
+                        </div>
+                        <div class="playlist-card">
+                            <div class="playlist-image">
+                                <div style="width:100%;height:100%;background:linear-gradient(45deg,#FF9FF3,#F368E0);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;">🎤</div>
+                            </div>
+                            <div class="playlist-title">Chill Vibes</div>
+                            <div class="playlist-artist">Relax music</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-section">
+                    <h2 class="section-title">Popular artists</h2>
+                    <div class="artist-grid">
+                        <div class="artist-card">
+                            <div class="artist-image">
+                                <div style="width:100%;height:100%;background:#FF6B6B;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;">👨</div>
+                            </div>
+                            <div class="artist-name">Arijit Singh</div>
+                        </div>
+                        <div class="artist-card">
+                            <div class="artist-image">
+                                <div style="width:100%;height:100%;background:#4ECDC4;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;">👨</div>
+                            </div>
+                            <div class="artist-name">Badshah</div>
+                        </div>
+                        <div class="artist-card">
+                            <div class="artist-image">
+                                <div style="width:100%;height:100%;background:#45B7D1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;">👨</div>
+                            </div>
+                            <div class="artist-name">Guru Randhawa</div>
+                        </div>
+                        <div class="artist-card">
+                            <div class="artist-image">
+                                <div style="width:100%;height:100%;background:#FECA57;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;">👨</div>
+                            </div>
+                            <div class="artist-name">Jubin Nautiyal</div>
+                        </div>
+                        <div class="artist-card">
+                            <div class="artist-image">
+                                <div style="width:100%;height:100%;background:#FF9FF3;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;">👨</div>
+                            </div>
+                            <div class="artist-name">Atif Aslam</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="player-bar">
+            <div class="player-left">
+                <div class="now-playing-img" style="background:#1DB954;"></div>
+                <div class="track-info">
+                    <h4>Shape of You</h4>
+                    <p>Ed Sheeran</p>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button class="control-btn"><i class="fas fa-random"></i></button>
+                <button class="control-btn"><i class="fas fa-step-backward"></i></button>
+                <button class="control-btn play-pause"><i class="fas fa-play-circle"></i></button>
+                <button class="control-btn"><i class="fas fa-step-forward"></i></button>
+                <button class="control-btn"><i class="fas fa-redo"></i></button>
+            </div>
+            <div class="player-right">
+                <button class="control-btn"><i class="fas fa-volume-up"></i></button>
+            </div>
+        </div>
+    </div>
+</body>
+</html> -->

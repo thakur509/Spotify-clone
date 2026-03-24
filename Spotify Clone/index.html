@@ -1,0 +1,573 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="./Assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Spotify-Web Player: Music for Everyone</title>
+</head>
+<body>
+    <div class="main">
+        <div class="sidebar">
+
+
+            <div class="nav">
+                <div class="nav-option" style="opacity: 1;">
+                    <i class="fa-solid fa-house"></i>
+                    <a href="#">Home</a>
+                </div>
+                <div class="nav-option">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <a href="#">Search</a>
+                </div>
+            </div> 
+       
+            <div class="library">
+                <div class="options">
+                    <div class="lib-option nav-option">
+                        <img src="./Assets/library_icon.png">
+                        <i class="fa-solid fa-house"></i>
+                        <a href="#">Your library</a>
+                    </div>
+                    <div class="icons">
+                        <i class="fa-solid fa-plus"></i>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+                <div class="lib-box">
+                    <div class="boxes">
+                        <p class="box-p1">Create your first playlist</p>
+                        <p class="box-p2">Its easy!, we will help you</p>
+                        <button class="badge">Create playlist</button>
+                    </div>
+                </div>
+                <div class="lib-box">
+                    <div class="boxes">
+                        <p class="box-p1">Lets find some podcasts to follow</p>
+                        <p class="box-p2">We will keep you updated on new episodes</p>
+                        <button class="badge">Browse Podcasts</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="main-content">
+    <div class="top-row">
+        <div class="sticky-nav-icons">
+            <img src="./Assets/backward_icon.png" >
+        <img src="./Assets/forward_icon.png" class="hide">
+        </div>
+        <div class="sticky-nav-options">
+            <button class="badge nav-item hide">Explore Premium</button>
+        <button class="badge nav-item dark-badge " ><i class="fa-solid fa-circle-down" style="background-color: black; margin-left:5px"></i>Install App</button>
+        <i class="fa-regular fa-user nav-item"></i>
+        </div>
+        
+    </div>
+    
+    <div class="cards"> 
+        
+        <h2 >Recently played</h2>
+        <div class="cards-container">
+            <div class="card">
+                <img src="./Assets/card1img.jpeg" class="card-img">
+                <p class="card-tittle">Top 50-Global</p>
+                <p class="card-info">Your daily updates of the most played tracks</p>
+            </div>
+        </div>
+
+        <h2 >Trending now, near you!</h2>
+        <div class="cards-container">
+            <div class="card">
+                <img src="./Assets/card2img.jpeg" class="card-img">
+                <p class="card-tittle">Top 50-Global</p>
+                <p class="card-info">Your daily updates of the most played tracks</p>
+            </div>
+
+             <div class="card">
+                <img src="./Assets/card3img.jpeg" class="card-img">
+                <p class="card-tittle">Top 50-Global</p>
+                <p class="card-info">Your daily updates of the most played tracks</p>
+            </div>
+
+             <div class="card">
+                <img src="./Assets/card4img.jpeg" class="card-img">
+                <p class="card-tittle">Top 50-Global</p>
+                <p class="card-info">Your daily updates of the most played tracks</p>
+            </div>
+
+            <div class="card">
+                <img src="./Assets/card3img.jpeg" class="card-img">
+                <p class="card-tittle">Top 50-Global</p>
+                <p class="card-info">Your daily updates of the most played tracks</p>
+            </div>
+
+            <div class="card">
+                <img src="./Assets/card4img.jpeg" class="card-img">
+                <p class="card-tittle">Top 50-Global</p>
+                <p class="card-info">Your daily updates of the most played tracks</p>
+            </div>
+
+        </div>
+
+        <h2 >Featured Charts</h2>
+        <div class="cards-container">
+            <div class="card">
+                <img src="./Assets/card5img.jpeg" class="card-img">
+                <p class="card-tittle">Top 50-Global</p>
+                <p class="card-info">Your daily updates of the most played tracks</p>
+            </div>
+
+            <div class="card">
+                <img src="./Assets/card6img.jpeg" class="card-img">
+                <p class="card-tittle">Top songs-India</p>
+                <p class="card-info">Your daily updates of the most played tracks</p>
+            </div>
+
+            <div class="card">
+                <img src="./Assets/card1img.jpeg" class="card-img">
+                <p class="card-tittle">Top 50-Global</p>
+                <p class="card-info">Your daily updates of the most played tracks</p>
+            </div>
+
+            
+
+        </div>
+        <div class="footer">
+            <div class="line"></div>
+        </div>
+    <br><br><br><br><br><br><br><br><br>
+
+    </div>
+</div>
+
+
+
+<div class="music-player">
+    <div class="player-content">
+        <div class="now-playing">
+            <img src="./Assets/card1img.jpeg" alt="Now Playing" class="now-playing-img">
+            <div class="track-info">
+                <p class="track-title">Top 50 - Global</p>
+                <p class="track-artist">Various Artists</p>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <i class="fa-solid fa-circle-play player-shuffle" title="Shuffle"></i>
+            <i class="fa-solid fa-backward-step"></i>
+            <i class="fa-solid fa-circle-play player-playpause"></i>
+            <i class="fa-solid fa-forward-step"></i>
+            <i class="fa-solid fa-circle-repeat player-repeat" title="Repeat"></i>
+        </div>
+
+        <div class="player-right">
+            <i class="fa-solid fa-xmark player-x"></i>
+            
+            <div class="progress-container">
+                <span class="time current-time">1:23</span>
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+                <span class="time total-time">3:45</span>
+            </div>
+            
+            <div class="volume-container">
+                <i class="fa-solid fa-volume-down"></i>
+                <div class="volume-bar">
+                    <div class="volume-progress"></div>
+                </div>
+            </div>
+            
+            <i class="fa-solid fa-expand player-fullscreen"></i>
+        </div>
+    </div>
+</div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="icon" href="./Assets/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Spotify-Web Player: Music for Everyone</title>
+</head>
+<body>
+    <div class="main">
+        <div class="sidebar">
+            <div class="nav">
+                <div class="nav-option" style="opacity: 1;">
+                    <i class="fa-solid fa-house"></i>
+                    <a href="#">Home</a>
+                </div>
+                <div class="nav-option">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <a href="#">Search</a>
+                </div>
+                <div class="nav-option" id="chatToggle">
+                    <i class="fa-solid fa-robot"></i>
+                    <a href="#">AI Music Bot</a>
+                </div>
+            </div>
+            
+            <div class="library">
+                <div class="options">
+                    <div class="lib-option nav-option">
+                        <img src="./Assets/library_icon.png">
+                        <a href="#">Your library</a>
+                    </div>
+                    <div class="icons">
+                        <i class="fa-solid fa-plus"></i>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+                <div class="lib-box">
+                    <div class="boxes">
+                        <p class="box-p1">Create your first playlist</p>
+                        <p class="box-p2">Its easy!, we will help you</p>
+                        <button class="badge">Create playlist</button>
+                    </div>
+                </div>
+                <div class="lib-box">
+                    <div class="boxes">
+                        <p class="box-p1">Lets find some podcasts to follow</p>
+                        <p class="box-p2">We will keep you updated on new episodes</p>
+                        <button class="badge">Browse Podcasts</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="top-row">
+                <div class="sticky-nav-icons">
+                    <img src="./Assets/backward_icon.png">
+                    <img src="./Assets/forward_icon.png" class="hide">
+                </div>
+                <div class="sticky-nav-options">
+                    <button class="badge nav-item hide">Explore Premium</button>
+                    <button class="badge nav-item dark-badge">
+                        <i class="fa-solid fa-circle-down" style="margin-left:5px"></i>Install App
+                    </button>
+                    <i class="fa-regular fa-user nav-item"></i>
+                </div>
+            </div>
+            
+            <div class="cards"> 
+                <h2>Recently played</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <img src="./Assets/card1img.jpeg" class="card-img">
+                        <p class="card-tittle">Top 50-Global</p>
+                        <p class="card-info">Your daily updates of the most played tracks</p>
+                    </div>
+                </div>
+
+                <h2>Trending now, near you!</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <img src="./Assets/card2img.jpeg" class="card-img">
+                        <p class="card-tittle">Top 50-Global</p>
+                        <p class="card-info">Your daily updates of the most played tracks</p>
+                    </div>
+                    <div class="card">
+                        <img src="./Assets/card3img.jpeg" class="card-img">
+                        <p class="card-tittle">Top 50-Global</p>
+                        <p class="card-info">Your daily updates of the most played tracks</p>
+                    </div>
+                    <div class="card">
+                        <img src="./Assets/card4img.jpeg" class="card-img">
+                        <p class="card-tittle">Top 50-Global</p>
+                        <p class="card-info">Your daily updates of the most played tracks</p>
+                    </div>
+                </div>
+
+                <h2>Featured Charts</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <img src="./Assets/card5img.jpeg" class="card-img">
+                        <p class="card-tittle">Top 50-Global</p>
+                        <p class="card-info">Your daily updates of the most played tracks</p>
+                    </div>
+                    <div class="card">
+                        <img src="./Assets/card6img.jpeg" class="card-img">
+                        <p class="card-tittle">Top songs-India</p>
+                        <p class="card-info">Your daily updates of the most played tracks</p>
+                    </div>
+                </div>
+                <div class="footer">
+                    <div class="line"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="music-player">
+        <div class="player-content">
+            <div class="now-playing">
+                <img src="./Assets/card1img.jpeg" alt="Now Playing" class="now-playing-img">
+                <div class="track-info">
+                    <p class="track-title">Top 50 - Global</p>
+                    <p class="track-artist">Various Artists</p>
+                </div>
+            </div>
+
+            <div class="player-controls">
+                <i class="fa-solid fa-circle-play player-shuffle" title="Shuffle"></i>
+                <i class="fa-solid fa-backward-step"></i>
+                <i class="fa-solid fa-circle-play player-playpause"></i>
+                <i class="fa-solid fa-forward-step"></i>
+                <i class="fa-solid fa-circle-repeat player-repeat" title="Repeat"></i>
+            </div>
+
+            <div class="player-right">
+                <i class="fa-solid fa-xmark player-x"></i>
+                <div class="progress-container">
+                    <span class="time current-time">1:23</span>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                    <span class="time total-time">3:45</span>
+                </div>
+                <div class="volume-container">
+                    <i class="fa-solid fa-volume-down"></i>
+                    <div class="volume-bar">
+                        <div class="volume-progress"></div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-expand player-fullscreen"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <i class="fa-solid fa-robot"></i>
+            <h3>AI Music Bot</h3>
+            <i class="fa-solid fa-times chat-close" id="chatClose"></i>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    Hi! 👋 Tell me your mood and I'll recommend perfect playlists!<br>
+                    <small>Try: "I'm happy" or "play chill music"</small>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="What's your mood?">
+            <button id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const musicDatabase = {
+        pop: [
+            {title:"Blinding Lights", artist:"The Weeknd", img:"./Assets/card1img.jpeg", preview:"POP upbeat dance hit"},
+            {title:"Levitating", artist:"Dua Lipa", img:"./Assets/card2img.jpeg", preview:"POP disco vibe"},
+            {title:"Shape of You", artist:"Ed Sheeran", img:"./Assets/card3img.jpeg", preview:"POP romantic"},
+            {title:"Bad Habits", artist:"Ed Sheeran", img:"./Assets/card4img.jpeg", preview:"POP electronic"},
+            {title:"Stay", artist:"The Kid LAROI", img:"./Assets/card5img.jpeg", preview:"POP catchy"}
+        ],
+        
+        rock: [
+            {title:"Sweet Child O' Mine", artist:"Guns N' Roses", img:"./Assets/card4img.jpeg", preview:"ROCK guitar solo"},
+            {title:"Bohemian Rhapsody", artist:"Queen", img:"./Assets/card5img.jpeg", preview:"ROCK epic"},
+            {title:"Hotel California", artist:"Eagles", img:"./Assets/card6img.jpeg", preview:"ROCK legendary"},
+            {title:"Stairway to Heaven", artist:"Led Zeppelin", img:"./Assets/card1img.jpeg", preview:"ROCK classic"}
+        ],
+        
+        hiphop: [
+            {title:"Sicko Mode", artist:"Travis Scott", img:"./Assets/card1img.jpeg", preview:"HIPHOP trap"},
+            {title:"Humble", artist:"Kendrick Lamar", img:"./Assets/card2img.jpeg", preview:"HIPHOP conscious"},
+            {title:"God's Plan", artist:"Drake", img:"./Assets/card3img.jpeg", preview:"HIPHOP melodic"},
+            {title:"Rockstar", artist:"Post Malone", img:"./Assets/card4img.jpeg", preview:"HIPHOP party"}
+        ],
+        
+        bollywood: [
+            {title:"Tum Hi Ho", artist:"Arijit Singh", img:"./Assets/card4img.jpeg", preview:"BOLLYWOOD romantic"},
+            {title:"Kal Ho Naa Ho", artist:"Sonu Nigam", img:"./Assets/card5img.jpeg", preview:"BOLLYWOOD emotional"},
+            {title:"Raataan Lambiyan", artist:"Jubin Nautiyal", img:"./Assets/card6img.jpeg", preview:"BOLLYWOOD love"},
+            {title:"Kesariya", artist:"Arijit Singh", img:"./Assets/card1img.jpeg", preview:"BOLLYWOOD dreamy"}
+        ],
+        
+        devotional: [
+            {title:"Hanuman Chalisa", artist:"Gulshan Kumar", img:"./Assets/card5img.jpeg", preview:"DEVOTIONAL Hanuman"},
+            {title:"Shiva Tandav Stotram", artist:"Shankar Mahadevan", img:"./Assets/card6img.jpeg", preview:"DEVOTIONAL Shiva"},
+            {title:"Om Jai Jagdish", artist:"Anuradha Paudwal", img:"./Assets/card1img.jpeg", preview:"DEVOTIONAL aarti"},
+            {title:"Ram Siya Ram", artist:"Ravindra Jain", img:"./Assets/card2img.jpeg", preview:"DEVOTIONAL Ram"},
+            {title:"Aarti Kunj Bihari Ki", artist:"Anup Jalota", img:"./Assets/card3img.jpeg", preview:"DEVOTIONAL Krishna"},
+            {title:"Raghupati Raghav", artist:"MS Subbulakshmi", img:"./Assets/card4img.jpeg", preview:"DEVOTIONAL Gandhi bhajan"}
+        ],
+        
+        edm: [
+            {title:"Closer", artist:"The Chainsmokers", img:"./Assets/card1img.jpeg", preview:"EDM party"},
+            {title:"Wake Me Up", artist:"Avicii", img:"./Assets/card2img.jpeg", preview:"EDM folk"},
+            {title:"Animals", artist:"Martin Garrix", img:"./Assets/card3img.jpeg", preview:"EDM big room"},
+            {title:"Tremor", artist:"Dimitri Vegas", img:"./Assets/card4img.jpeg", preview:"EDM festival"}
+        ],
+        
+        classical: [
+            {title:"Clair de Lune", artist:"Debussy", img:"./Assets/card4img.jpeg", preview:"CLASSICAL piano"},
+            {title:"Canon in D", artist:"Pachelbel", img:"./Assets/card5img.jpeg", preview:"CLASSICAL strings"},
+            {title:"Moonlight Sonata", artist:"Beethoven", img:"./Assets/card6img.jpeg", preview:"CLASSICAL dramatic"}
+        ],
+        
+        jazz: [
+            {title:"Take Five", artist:"Dave Brubeck", img:"./Assets/card1img.jpeg", preview:"JAZZ cool"},
+            {title:"So What", artist:"Miles Davis", img:"./Assets/card2img.jpeg", preview:"JAZZ modal"},
+            {title:"All Blues", artist:"Miles Davis", img:"./Assets/card3img.jpeg", preview:"JAZZ blues"}
+        ],
+        
+        folk: [
+            {title:"Riptide", artist:"Vance Joy", img:"./Assets/card5img.jpeg", preview:"FOLK ukulele"},
+            {title:"Ho Hey", artist:"The Lumineers", img:"./Assets/card6img.jpeg", preview:"FOLK stomping"}
+        ]
+    };
+
+    const chatToggle = document.getElementById('chatToggle');
+    const chatPanel = document.getElementById('chatPanel');
+    const chatClose = document.getElementById('chatClose');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const chatMessages = document.getElementById('chatMessages');
+
+    // Toggle chat
+    if(chatToggle) chatToggle.addEventListener('click', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        chatPanel.style.display = chatPanel.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    if(chatClose) chatClose.addEventListener('click', () => {
+        chatPanel.style.display = 'none';
+    });
+
+    function sendMessage() {
+        const msg = chatInput.value.trim();
+        if (!msg) return;
+        addMessage(msg, 'user');
+        chatInput.value = '';
+        setTimeout(() => {
+            const recommendation = getMusicRecommendation(msg);
+            addMessage(recommendation, 'bot');
+        }, 800);
+    }
+
+    if(sendBtn) sendBtn.addEventListener('click', sendMessage);
+    if(chatInput) chatInput.addEventListener('keypress', (e) => e.key === 'Enter' && sendMessage());
+
+    function getMusicRecommendation(userInput) {
+        const input = userInput.toLowerCase();
+        let genre = 'pop'; 
+        let title = "Top Hits";
+
+        if (input.includes('devotional') || input.includes('devitional') || input.includes('bhajan') || 
+            input.includes('bhakti') || input.includes('aarti') || input.includes('puja') || 
+            input.includes('temple') || input.includes('hanuman') || input.includes('shiva') || 
+            input.includes('krishna') || input.includes('ram')) {
+            genre = 'devotional';
+            title = "🙏 Divine Bhajans & Aartis";
+        }
+        else if (input.includes('happy') || input.includes('party') || input.includes('dance') || input.includes('upbeat')) {
+            genre = 'pop';
+            title = "🎉 Party Pop Hits";
+        }
+        else if (input.includes('sad') || input.includes('emotional') || input.includes('breakup')) {
+            genre = 'rock';
+            title = "💔 Emotional Rock";
+        }
+        else if (input.includes('workout') || input.includes('gym') || input.includes('energy') || input.includes('running')) {
+            genre = 'edm';
+            title = "🔥 Workout EDM";
+        }
+        else if (input.includes('chill') || input.includes('relax') || input.includes('study') || input.includes('sleep')) {
+            genre = 'jazz';
+            title = "😌 Chill Jazz Vibes";
+        }
+        else if (input.includes('rock') || input.includes('metal')) {
+            genre = 'rock';
+            title = "🤘 Rock Anthems";
+        }
+        else if (input.includes('hiphop') || input.includes('rap') || input.includes('trap')) {
+            genre = 'hiphop';
+            title = "🎤 Hip-Hop Bangers";
+        }
+        else if (input.includes('bollywood') || input.includes('hindi') || input.includes('indian')) {
+            genre = 'bollywood';
+            title = "🇮🇳 Bollywood Superhits";
+        }
+        else if (input.includes('edm') || input.includes('electronic') || input.includes('dj')) {
+            genre = 'edm';
+            title = "💃 EDM Festival";
+        }
+        else if (input.includes('classic') || input.includes('piano') || input.includes('violin')) {
+            genre = 'classical';
+            title = "🎹 Classical Masterpieces";
+        }
+        else if (input.includes('jazz')) {
+            genre = 'jazz';
+            title = "🎷 Smooth Jazz";
+        }
+
+        return getPlaylist(genre, 4, title, userInput);
+    }
+
+    function getPlaylist(genre, count, title, userQuery) {
+        const songs = musicDatabase[genre] || musicDatabase.pop;
+        const selected = songs.slice(0, count);
+        
+        let response = `<div style="background: rgba(29,185,84,0.1); padding:1rem; border-radius:0.75rem; border:1px solid #1db954; margin-top:0.5rem;">
+            <strong style="color:#1db954;">${title}</strong> 
+            <small style="opacity:0.8; display:block; margin-top:0.25rem;">Perfect for "${userQuery}"</small>
+            <div style="margin-top:0.75rem;">`;
+        
+        selected.forEach((song, index) => {
+            response += `
+                <div class="playlist-item" style="margin:0.25rem 0; padding:0.75rem; background:rgba(255,255,255,0.05); border-radius:0.5rem; cursor:pointer; transition: all 0.2s;"
+                    onclick="alert('▶️ Playing: ${song.title} by ${song.artist}\\n${song.preview}'); this.style.background='rgba(29,185,84,0.2)';" 
+                    onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+                    <img src="${song.img}" style="width:2.5rem;height:2.5rem;border-radius:0.25rem; flex-shrink:0;">
+                    <div style="flex:1; margin-left:0.75rem;">
+                        <strong style="font-size:0.9rem; display:block;">${song.title}</strong>
+                        <small style="opacity:0.8;">${song.artist}</small>
+                    </div>
+                    <i class="fa-solid fa-play" style="font-size:1.1rem; opacity:0.7; margin-left:0.5rem;"></i>
+                </div>
+            `;
+        });
+        
+        response += `</div></div><small style="opacity:0.6;">Try: "workout", "jazz", "Bollywood", "devotional", "EDM" 🎵</small>`;
+        return response;
+    }
+
+    function addMessage(content, sender) {
+        const div = document.createElement('div');
+        div.className = `message ${sender}-message`;
+        div.innerHTML = `<div class="message-content">${content}</div>`;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    const playPauseBtn = document.querySelector('.player-playpause');
+    playPauseBtn?.addEventListener('click', function() {
+        this.classList.toggle('fa-circle-play');
+        this.classList.toggle('fa-circle-pause');
+    });
+});
+</script>
+
+
+</body>
+</html>
